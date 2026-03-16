@@ -1,0 +1,78 @@
+.card {
+  background: #e3350d; /* Vermelho clássico Pokédex */
+  border: 4px solid #222;
+  border-radius: 15px 15px 15px 50px; /* Canto inferior esquerdo "estilo console" */
+  padding: 15px;
+  width: 220px;
+  text-align: center;
+  position: relative;
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Pequena luz azul no topo como a da Pokédex */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  width: 15px;
+  height: 15px;
+  background: #00ebff;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #00ebff;
+}
+
+.card:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.1);
+}
+
+/* Moldura interna da imagem (Parece a tela do GameBoy) */
+.imageContainer {
+  background: #dedede;
+  border: 3px solid #555;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cardImage {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+}
+
+.card:hover .cardImage {
+  transform: scale(1.2) translateY(-5px);
+}
+
+.cardTitle {
+  font-family: 'Courier New', Courier, monospace; /* Estilo retro */
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  margin: 15px 0 5px;
+  text-shadow: 2px 2px #000;
+}
+
+.cardText {
+  background: #313131; /* Cor de fundo do tipo do pokemon */
+  color: #fff;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  padding: 5px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,0.3);
+}
